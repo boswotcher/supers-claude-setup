@@ -24,7 +24,7 @@ for (const g of groups) {
     const p = path.join(dir, n, 'SKILL.md');
     if (!fs.existsSync(p)) { bad.push(n + ' (no SKILL.md)'); continue; }
     const t = read(p);
-    const nm = (t.match(/^name:\s*"?([^"\n]+)"?\s*$/m) || [])[1];
+    const nm = (t.match(/^name:\s*"?([^"\r\n]+)"?\s*$/m) || [])[1];
     if (nm !== n) bad.push(`${n} (name: ${nm})`);
     if (!/^description:\s*\S/m.test(t)) bad.push(n + ' (no description)');
   }

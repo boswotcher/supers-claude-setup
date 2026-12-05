@@ -14,7 +14,7 @@ A domain is one area of work that a group of parts looks after, like the rooms i
 | 6 | Skill building | Making, checking and finding skills and agent loops | `skill-creator-plus`, `prompt-optimizer`, `agentic-os`, `loop-design-check`, monthly skill scout | Your Claude account (skills); this repo (copies) | Install a borrowed part before a full safety check |
 | 7 | Business and content | Products, brands, marketing, outreach and investor material | `product-lens`, `brand-voice`, `content-engine`, `lead-intelligence`, `investor-*`, `seo` and others | Drafts in the project | Send, post or contact anyone (drafts only) |
 | 8 | Claude Code add-ons | Parts that run only in Claude Code on your computer | Mods (Trust Guard, Blast Radius, Replay Theater), 26 coding skills, 16 agents, 6 commands | `~/.claude` on your computer | Run a risky action without your Proceed |
-| 9 | Tracking and sync | Knowing what you have and keeping every place the same | System inventory, `log-new-part`, `syncing-project-status`, `brain-publish`, `confidence-check`, sync tool, weekly standards check, kit scripts | Global Memory doc section 6; `~/.claude/supers-claude-setup/installed.json` | Delete anything without your yes |
+| 9 | Tracking and sync | Knowing what you have and keeping every place the same | System inventory, `log-new-part`, `syncing-project-status`, `brain-publish`, `confidence-check`, `sync-check`, sync tool, weekly standards check, kit scripts | Global Memory doc section 6; `~/.claude/supers-claude-setup/installed.json` | Delete anything without your yes |
 
 ## How the domains depend on each other
 

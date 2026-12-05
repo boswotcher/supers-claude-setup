@@ -24,7 +24,7 @@ An automated part is one that starts without you typing its name, like a smoke a
 
 ## 3. Skills that start by themselves
 
-Claude reads each skill's description and starts the skill when your request matches it. Example: "Start a project for a family recipe app" starts `project-starter`. All 44 account skills work like this; the full list is in [catalog.md](catalog.md). Skills that only draft (all of domain 7, Business and content) never send or post.
+Claude reads each skill's description and starts the skill when your request matches it. Example: "Start a project for a family recipe app" starts `project-starter`. All 46 account skills work like this; the full list is in [catalog.md](catalog.md). Skills that only draft (all of domain 7, Business and content) never send or post.
 
 ## 4. Hooks in Claude Code (mods)
 

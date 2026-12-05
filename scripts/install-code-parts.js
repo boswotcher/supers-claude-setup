@@ -8,6 +8,7 @@
 //   node scripts/install-code-parts.js --parts rules --apply    do it
 //   node scripts/install-code-parts.js --undo --apply           remove what the kit added
 //   Add --home DIR to work on another folder (for a test).
+//   Add --brief to hide SAME files and the mod hints.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -18,6 +19,7 @@ const opt = n => args.includes(n);
 const val = n => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
 const HOME = val('--home') ? path.resolve(val('--home')) : claudeHome();
 const APPLY = opt('--apply');
+const BRIEF = opt('--brief');
 const PARTS = (val('--parts') || 'rules').split(',').map(s => s.trim());
 const DIST = path.join(KIT, 'dist');
 const KITDIR = path.join(HOME, 'supers-claude-setup');
@@ -114,8 +116,8 @@ function install() {
     fs.writeFileSync(RECORD, JSON.stringify(rec, null, 2));
   }
   console.log(`\n${APPLY ? 'Added' : 'Would add'}: ${made.length} files. Skipped: ${skipped.length}.`);
-  for (const [why, p] of skipped) console.log(`  ${why} ${p}${why === 'CLASH' ? '  (you have your own file with this name: kept, kit file not added)' : ''}`);
-  if (PARTS.includes('mods')) {
+  for (const [why, p] of skipped) if (!(BRIEF && why === 'SAME')) console.log(`  ${why} ${p}${why === 'CLASH' ? '  (you have your own file with this name: kept, kit file not added)' : ''}`);
+  if (PARTS.includes('mods') && !BRIEF) {
     const m = path.join(KITDIR, 'mods');
     console.log('\nMods need two more commands (Claude asks you first). In a terminal:');
     console.log(`  claude plugin marketplace add "${m}"`);
