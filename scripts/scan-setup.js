@@ -21,6 +21,23 @@ function folderHash(dir) {
   return walk(dir).map(f => path.relative(dir, f) + ':' + sha(f)).sort().join('|');
 }
 
+// Account skills the Claude desktop app synced (Windows).
+// Layout: Claude-Data/<profile>/rpm/<id>/<id>/plugin_*/skills/<name>.
+function desktopSkills() {
+  const base = process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Claude-Data');
+  const out = [];
+  if (!base) return out;
+  for (const profile of dirs(base)) {
+    const rpm = path.join(base, profile, 'rpm');
+    for (const a of dirs(rpm)) for (const b of dirs(path.join(rpm, a))) {
+      for (const p of dirs(path.join(rpm, a, b)).filter(n => n.startsWith('plugin_'))) {
+        out.push(...dirs(path.join(rpm, a, b, p, 'skills')));
+      }
+    }
+  }
+  return [...new Set(out)];
+}
+
 // Compare a kit folder of items with the same kind of items in the user's setup.
 function compare(kind, kitDir, userDir, isDir) {
   const kitItems = isDir ? dirs(kitDir) : files(kitDir, '.md');
@@ -43,6 +60,7 @@ if (result.found) {
   result.rules = files(path.join(HOME, 'rules'), '.md');
   result.localSkills = dirs(path.join(HOME, 'skills')).filter(n => n !== 'synced');
   for (const acct of dirs(path.join(HOME, 'skills', 'synced'))) result.syncedSkills.push(...dirs(path.join(HOME, 'skills', 'synced', acct)));
+  if (HOME === path.resolve(claudeHome())) result.syncedSkills.push(...desktopSkills());
   for (const f of ['installed_plugins.json', 'known_marketplaces.json']) {
     const p = path.join(HOME, 'plugins', f);
     if (exists(p)) { try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); result.plugins.push(...Object.keys(j.plugins || j)); } catch { result.plugins.push(f + ' (unreadable)'); } }

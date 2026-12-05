@@ -8,7 +8,7 @@ The rule is simple: **each kind of thing has one source, and every other copy is
 
 | Kind of thing | Source (change it here) | Copies (never change these) | How the copy is made | Automatic? |
 |---|---|---|---|---|
-| Rules | `setup/rules.md` in your copy of this repo | claude.ai preferences; `~/.claude/supers-claude-setup/rules.md` | `personalize.js`, then paste and `install-code-parts.js` | No: steps below |
+| Rules | `my-rules.md` (your merged rules, ignored by git) if you have one, else `setup/rules.md`, in your copy of this repo | claude.ai preferences; `~/.claude/supers-claude-setup/rules.md` | `personalize.js`, then paste and `install-code-parts.js` | No: steps below |
 | Your links and facts for the kit | `kit.config.json` | Every file in `dist/` | `node scripts/personalize.js` | No |
 | Account skills | Your Claude account (Customize > Skills) | Claude Code on your computer and in the cloud; `skills/` in this repo as a backup | Claude account sync | Yes: Claude Code checks about every 10 minutes (FACT, support article) |
 | Coding skills, agents, commands, mods | `claude-code/` in this repo | `~/.claude` on each computer | `install-code-parts.js` | No |
@@ -19,7 +19,7 @@ The rule is simple: **each kind of thing has one source, and every other copy is
 
 ## Sync steps after you change a rule
 
-1. Change `setup/rules.md` (or ask Claude to change it).
+1. Change `my-rules.md` if you have one, else `setup/rules.md` (or ask Claude to change it).
 2. Run `node scripts/personalize.js`.
 3. Paste `dist/preferences.txt` into claude.ai Settings > General.
 4. On each computer with Claude Code: `node scripts/install-code-parts.js --parts rules` (dry run), then the same with `--apply`. It updates the kit's own rules file only if you did not edit that copy by hand.
