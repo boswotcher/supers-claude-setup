@@ -27,7 +27,7 @@ Sync check progress:
 **1. Rebuild.** In the kit folder, run `node scripts/personalize.js`. It rebuilds `dist/` from `kit.config.json` and the rules source (see `docs/sync.md`); it does not touch `~/.claude`. If there is no shell (a normal chat, a Claude Project or Cowork), say so in one line and stop: this check needs the user's computer. Done when it prints "dist/ built".
 
 **2. Run the checks.** All four are read only:
-1. `node scripts/install-code-parts.js --parts rules,skills,agents,commands,mods --brief`: each file it would add is a copy behind its source. `--brief` hides the files that are already the same. A CLASH is the user's own file; it stays.
+1. `node scripts/install-code-parts.js --parts rules,skills,agents,commands,mods --installed --brief`: each file it would add is a copy behind its source. `--installed` checks only parts that are on this computer, so a part the user removed stays removed. `--brief` hides the files that are already the same. A CLASH is the user's own file; it stays.
 2. `node scripts/scan-setup.js`: the NEW, SAME, PRESENT and CLASH counts, and the installed plugins.
 3. `node scripts/setup-status.js`: each of the 12 setup steps.
 4. `git status --short` in the kit folder: uncommitted kit changes.
@@ -40,4 +40,4 @@ Done when each command has run and you have its output.
 
 Done when every row has a result.
 
-**4. Fix on a yes.** For each BEHIND row the user picks, run its installer with `--apply`, then run step 2 again. If the check fails, return to step 4 once; if the row is still BEHIND, show the output and stop. End with one line for each change, and the undo command: `node scripts/install-code-parts.js --undo --apply`.
+**4. Fix on a yes.** For each BEHIND row the user picks, run the step 2.1 command with `--apply` added, then run step 2 again. If the check fails, return to step 4 once; if the row is still BEHIND, show the output and stop. End with one line for each change, and the undo command: `node scripts/install-code-parts.js --undo --apply`.
