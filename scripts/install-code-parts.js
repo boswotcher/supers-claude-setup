@@ -119,9 +119,9 @@ function install() {
     const m = path.join(KITDIR, 'mods');
     console.log('\nMods need two more commands (Claude asks you first). In a terminal:');
     console.log(`  claude plugin marketplace add "${m}"`);
-    console.log('  claude plugin install trust-guard@kit-mods');
-    console.log('  claude plugin install blast-radius@kit-mods');
-    console.log('  claude plugin install replay-theater@kit-mods');
+    const market = JSON.parse(fs.readFileSync(path.join(KIT, 'claude-code/mods/.claude-plugin/marketplace.json'), 'utf8'));
+    for (const p of market.plugins) console.log(`  claude plugin install ${p.name}@kit-mods`);
+    console.log('  (Already added the marketplace? Run claude plugin marketplace update kit-mods first.)');
   }
   if (!APPLY) console.log('\nDry run only. Nothing changed. Add --apply to do it.');
 }

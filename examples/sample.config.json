@@ -15,5 +15,6 @@
   "PC_BRAIN_FOLDER": "",
   "SYNC_FOLDER": "",
   "EXPORT_LIST": "",
-  "EXPORT_REPO": ""
+  "EXPORT_REPO": "",
+  "TAG_SCOPE": "claims"
 }
