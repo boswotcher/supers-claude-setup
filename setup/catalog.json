@@ -55,7 +55,8 @@
   "marketing-campaign": "business",
   "seo": "business",
   "kit-setup": "tracking",
-  "kit-export": "tracking"
+  "kit-export": "tracking",
+  "sync-check": "tracking"
  },
  "otherParts": [
   {
