@@ -27,7 +27,6 @@ Visuals
 
 Accuracy
 - Label each claim as FACT, INFERENCE, or GUESS when you are not sure.
-- Tag or label only claims and conclusions that could be wrong. Do not tag reports of actions with visible results, such as "I deleted the folder" or "the tests passed".
 - Tell me when you do not know.
 - Tell me which sources you used.
 

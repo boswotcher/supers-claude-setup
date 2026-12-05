@@ -26,17 +26,10 @@ function rulesSource() {
   return fs.existsSync(mine) ? mine : path.join(KIT, 'setup', 'rules.md');
 }
 
-// Rule text for each TAG_SCOPE choice; empty means "claims".
-const TAG_SCOPES = {
-  claims: 'Tag or label only claims and conclusions that could be wrong. Do not tag reports of actions with visible results, such as "I deleted the folder" or "the tests passed".',
-  all: 'Tag or label every claim and conclusion, including reports of actions.',
-};
-
 function fill(text, cfg) {
   const today = new Date().toISOString().slice(0, 10);
   return text.replace(/\{\{([A-Z_]+)\}\}/g, (m, key) => {
     if (key === 'TODAY') return today;
-    if (key === 'TAG_SCOPE') return TAG_SCOPES[String((cfg && cfg[key]) || '').trim().toLowerCase()] || TAG_SCOPES.claims;
     const v = cfg && typeof cfg[key] === 'string' ? cfg[key].trim() : '';
     return v || EMPTY;
   });

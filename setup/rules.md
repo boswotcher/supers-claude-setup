@@ -27,7 +27,6 @@ Visuals
 
 Accuracy
 - Label each claim as FACT, INFERENCE, or GUESS when you are not sure.
-- {{TAG_SCOPE}}
 - Tell me when you do not know.
 - Tell me which sources you used.
 

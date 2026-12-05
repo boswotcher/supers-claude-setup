@@ -60,7 +60,7 @@ Rules for the plan:
 Done when the user says yes to the plan or changes it.
 
 ### Step 4. Personal values
-Ask, one at a time, and write the answers into `kit.config.json` (copy of `kit.config.example.json`): name (only used in their own files), time zone, one line about them, goals, current projects, and how often to tag confidence (`TAG_SCOPE`). Each answer can be "skip". For `TAG_SCOPE`, offer two choices: `claims` (the default: tag only claims that could be wrong, not reports such as "the tests passed") or `all` (tag every claim and report). To change it later, edit the value and run `personalize.js` and the install step again. Run `node scripts/personalize.js`.
+Ask, one at a time, and write the answers into `kit.config.json` (copy of `kit.config.example.json`): name (only used in their own files), time zone, one line about them, goals, current projects. Each answer can be "skip". Run `node scripts/personalize.js`.
 
 The link and folder values stay empty for now. Each one is optional, and a skill that needs an empty one skips that step and says so:
 
