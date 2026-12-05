@@ -20,6 +20,12 @@ function readConfig() {
   return cfg;
 }
 
+// Your own rules file wins over the kit's. Git ignores it.
+function rulesSource() {
+  const mine = path.join(KIT, 'my-rules.md');
+  return fs.existsSync(mine) ? mine : path.join(KIT, 'setup', 'rules.md');
+}
+
 function fill(text, cfg) {
   const today = new Date().toISOString().slice(0, 10);
   return text.replace(/\{\{([A-Z_]+)\}\}/g, (m, key) => {
@@ -108,4 +114,4 @@ function privacyHits(text, words) {
   return out;
 }
 
-module.exports = { privacyHits, readWords, KIT, EMPTY, claudeHome, readConfig, fill, walk, sha, writeZip };
+module.exports = { privacyHits, readWords, KIT, EMPTY, claudeHome, readConfig, rulesSource, fill, walk, sha, writeZip };

@@ -1,5 +1,6 @@
 # Personal files: never commit these
 kit.config.json
+my-rules.md
 dist/
 second-brain/notes/*
 !second-brain/notes/example-note.md

@@ -24,7 +24,7 @@ for (const g of groups) {
     const p = path.join(dir, n, 'SKILL.md');
     if (!fs.existsSync(p)) { bad.push(n + ' (no SKILL.md)'); continue; }
     const t = read(p);
-    const nm = (t.match(/^name:\s*"?([^"\n]+)"?\s*$/m) || [])[1];
+    const nm = (t.match(/^name:\s*"?([^"\r\n]+)"?\s*$/m) || [])[1];
     if (nm !== n) bad.push(`${n} (name: ${nm})`);
     if (!/^description:\s*\S/m.test(t)) bad.push(n + ' (no description)');
   }
@@ -85,7 +85,7 @@ const big = files.filter(f => fs.statSync(f).size > 5 * 1024 * 1024).map(rel);
 check('No file over 5 MB', !big.length, big.join(', '));
 let tracked = [];
 try { tracked = execFileSync('git', ['-C', KIT, 'ls-files', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' }).split('\n'); } catch { /* not a git folder */ }
-const leak = tracked.filter(t => /^(kit\.config\.json|privacy-words\.txt|dist\/)/.test(t) || (/^second-brain\/notes\//.test(t) && !/(example-note|about-me)\.md$/.test(t)));
+const leak = tracked.filter(t => /^(kit\.config\.json|my-rules\.md|privacy-words\.txt|dist\/)/.test(t) || (/^second-brain\/notes\//.test(t) && !/(example-note|about-me)\.md$/.test(t)));
 check('Personal files are ignored by git', !leak.length, leak.join(', '));
 
 let fail = 0;

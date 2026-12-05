@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { KIT, claudeHome, sha, readConfig } = require('./lib');
+const { KIT, claudeHome, sha, readConfig, rulesSource } = require('./lib');
 
 const args = process.argv.slice(2);
 const HOME = args.includes('--home') ? path.resolve(args[args.indexOf('--home') + 1]) : claudeHome();
@@ -40,7 +40,7 @@ else {
   add(1, 'Kit', 'Personal values (kit.config.json)', basics.length ? 'PARTIAL' : 'DONE', basics.length ? 'Empty: ' + basics.join(', ') : 'Basics filled', basics.length ? 'Fill the empty values or say "skip"' : '');
 }
 // 2. Personal copy built and fresh
-const newestSource = Math.max(mtime(path.join(KIT, 'kit.config.json')), mtime(path.join(KIT, 'setup/rules.md')), mtime(path.join(KIT, 'setup/code-rules.md')));
+const newestSource = Math.max(mtime(path.join(KIT, 'kit.config.json')), mtime(rulesSource()), mtime(path.join(KIT, 'setup/code-rules.md')));
 if (!exists(DIST)) add(2, 'Kit', 'Personal copy (dist/)', 'MISSING', 'Not built', 'node scripts/personalize.js');
 else add(2, 'Kit', 'Personal copy (dist/)', mtime(path.join(DIST, 'preferences.txt')) >= newestSource ? 'DONE' : 'PARTIAL', mtime(path.join(DIST, 'preferences.txt')) >= newestSource ? 'Built and up to date' : 'Older than your rules or values', mtime(path.join(DIST, 'preferences.txt')) >= newestSource ? '' : 'node scripts/personalize.js');
 // 3. Rules in claude.ai preferences (cannot be seen from here)

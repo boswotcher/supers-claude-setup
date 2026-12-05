@@ -53,7 +53,7 @@ Show one table with a row per part group and your proposal for each: Add, Skip (
 | Routines | 6, 9 | Project | … | … |
 
 Rules for the plan:
-- Rules text: if the user has preferences already, propose a merge: their text first, then only the kit sections that do not repeat or contradict theirs. Show each conflict side by side and let the user pick. Example: their text says "be brief", the kit says "summary of three lines": ask which one wins.
+- Rules text: if the user has preferences already, propose a merge: their text first, then only the kit sections that do not repeat or contradict theirs. Show each conflict side by side and let the user pick. Example: their text says "be brief", the kit says "summary of three lines": ask which one wins. Save the agreed text as `my-rules.md` in the kit folder. Git ignores it, and `personalize.js` uses it in place of `setup/rules.md`.
 - Skills: if the user has a skill with the same name, mark it Clash. Options: keep theirs (default), use the kit's, or keep both by renaming the kit's copy with a `-kit` ending.
 - Drop parts for places the user does not use.
 

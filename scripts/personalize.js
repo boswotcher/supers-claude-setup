@@ -5,7 +5,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { KIT, readConfig, fill, walk, writeZip } = require('./lib');
+const { KIT, readConfig, rulesSource, fill, walk, writeZip } = require('./lib');
 
 const TEXT = /\.(md|txt|json|js|mjs|ts|html|py|yaml|yml|sh|ps1)$/i;
 const cfg = readConfig();
@@ -26,8 +26,9 @@ function copyFilled(srcDir, dstDir) {
   }
 }
 
-// 1. Rules: one source, two outputs.
-const rules = fill(fs.readFileSync(path.join(KIT, 'setup/rules.md'), 'utf8'), cfg);
+// 1. Rules: one source (my-rules.md if you have it, else setup/rules.md), two outputs.
+const rulesFile = rulesSource();
+const rules = fill(fs.readFileSync(rulesFile, 'utf8'), cfg);
 const codeRules = fs.readFileSync(path.join(KIT, 'setup/code-rules.md'), 'utf8');
 fs.mkdirSync(path.join(DIST, 'claude-code'), { recursive: true });
 fs.writeFileSync(path.join(DIST, 'preferences.txt'), rules);
@@ -64,4 +65,5 @@ fs.writeFileSync(path.join(DIST, 'MISSING.txt'), empty.length
   ? 'These values are empty. Steps that need them will be skipped:\n' + empty.map(k => '- ' + k).join('\n') + '\n'
   : 'All values are set.\n');
 console.log(`dist/ built: preferences.txt, claude-code/rules.md, ${zips} skill zips.`);
+console.log(`Rules from: ${path.relative(KIT, rulesFile)}`);
 console.log(empty.length ? `Empty values (steps that need them are skipped): ${empty.join(', ')}` : 'All values are set.');

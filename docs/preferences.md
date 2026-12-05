@@ -13,7 +13,7 @@ Your preferences are the standing instructions Claude reads before it answers yo
 | 3. Your computer's `CLAUDE.md` | `~/.claude/CLAUDE.md` (on Windows `%USERPROFILE%\.claude\CLAUDE.md`) | Every Claude Code session on that computer | Your own computer notes, plus one import line that loads the kit's copy of your rules | [claude-md-global.md](../examples/claude-md-global.md) |
 | 4. A repository's `CLAUDE.md` | `CLAUDE.md` in the project folder | Claude Code in that folder, on your computer and in the cloud | The project's goal, lifecycle and state file. In the cloud, `~/.claude` is empty, so this file also points to your rules | [repo-claude-md.md](../examples/repo-claude-md.md) |
 
-Why two copies of your rules (places 1 and 3)? Claude Code does not read claude.ai preferences (INFERENCE: the Claude Code docs list only `CLAUDE.md` files and their imports). So the kit builds both copies from one source, `setup/rules.md`, and you never edit a copy by hand. See [sync.md](sync.md).
+Why two copies of your rules (places 1 and 3)? Claude Code does not read claude.ai preferences (INFERENCE: the Claude Code docs list only `CLAUDE.md` files and their imports). So the kit builds both copies from one source, and you never edit a copy by hand. The source is `my-rules.md` if you have one, else `setup/rules.md`. See [sync.md](sync.md).
 
 ## The example user
 
@@ -21,11 +21,11 @@ The examples belong to Sam, a made-up teacher. Every rule in [preferences.txt](.
 
 ## Set up each place
 
-1. **Account preferences.** Run `node scripts/personalize.js`, then paste `dist/preferences.txt` into the setting. If you already have text there, keep yours first and add only the kit sections that do not repeat it (the first run does this merge with you). Check: in a new chat, ask "What are my layers of trust?"
+1. **Account preferences.** Run `node scripts/personalize.js`, then paste `dist/preferences.txt` into the setting. If you already have text there, keep yours first and add only the kit sections that do not repeat it (the first run does this merge with you). The first run saves the merged text as `my-rules.md` in the kit folder. Git ignores it, and `personalize.js` uses it in place of `setup/rules.md`. Check: in a new chat, ask "What are my layers of trust?"
 2. **Project instructions.** In a chat, use the `project-starter` skill. It asks five questions and gives the text; paste it at the end of the project instructions. Check: in a new chat in the project, ask "Where are we in the lifecycle?"
 3. **Your computer's `CLAUDE.md`.** Run `node scripts/install-code-parts.js --parts rules` (dry run), then add `--apply`. It adds the two import lines at the end and keeps your own text. Check: in a new Claude Code session, ask "Which rules file did you load?"
 4. **A repository's `CLAUDE.md`.** Use `project-starter` and answer "Claude Code" to question 3. Save the text as `CLAUDE.md` in the project folder. Check: open Claude Code there and ask "Where are we in the lifecycle?"
 
 ## When you change a rule
 
-Change it in one place only: `setup/rules.md` in your copy of the kit. Then follow "Sync steps after you change a rule" in [sync.md](sync.md). If you keep a public copy of your own setup, the `kit-export` skill brings the change across too ([export.md](export.md)).
+Change it in one place only: `my-rules.md` if you have one, else `setup/rules.md`, in your copy of the kit. Then follow "Sync steps after you change a rule" in [sync.md](sync.md). If you keep a public copy of your own setup, the `kit-export` skill brings the change across too ([export.md](export.md)).
