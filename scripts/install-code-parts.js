@@ -9,6 +9,7 @@
 //   node scripts/install-code-parts.js --undo --apply           remove what the kit added
 //   Add --home DIR to work on another folder (for a test).
 //   Add --brief to hide SAME files and the mod hints.
+//   Add --installed to check only parts already on this computer.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -20,6 +21,7 @@ const val = n => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
 const HOME = val('--home') ? path.resolve(val('--home')) : claudeHome();
 const APPLY = opt('--apply');
 const BRIEF = opt('--brief');
+const INSTALLED = opt('--installed');
 const PARTS = (val('--parts') || 'rules').split(',').map(s => s.trim());
 const DIST = path.join(KIT, 'dist');
 const KITDIR = path.join(HOME, 'supers-claude-setup');
@@ -62,7 +64,7 @@ function pruneEmpty(dir) {
 function install() {
   if (!fs.existsSync(DIST)) { console.log('No dist/ folder. Run: node scripts/personalize.js'); process.exit(1); }
   const rec = loadRecord();
-  const made = [], skipped = [];
+  const made = [], skipped = [], absent = [];
 
   // Copy one file only if the target does not exist (or is a kit file that the user did not change).
   function put(src, dst) {
@@ -77,6 +79,7 @@ function install() {
   }
   // Copy a whole item (a skill folder or one .md file) only when no item with that name exists.
   function putItem(src, dst) {
+    if (INSTALLED && !fs.existsSync(dst)) return absent.push(dst);
     if (fs.existsSync(dst) && !rec.files.some(f => f.path.startsWith(dst))) {
       const same = fs.statSync(src).isDirectory()
         ? walk(src).every(f => { const d = path.join(dst, path.relative(src, f)); return fs.existsSync(d) && sha(d) === sha(f); })
@@ -87,7 +90,9 @@ function install() {
     else put(src, dst);
   }
 
-  if (PARTS.includes('rules')) {
+  const rulesFile = path.join(KITDIR, 'rules.md');
+  if (PARTS.includes('rules') && INSTALLED && !fs.existsSync(rulesFile)) absent.push(rulesFile);
+  else if (PARTS.includes('rules')) {
     put(path.join(DIST, 'claude-code', 'rules.md'), path.join(KITDIR, 'rules.md'));
     const cm = path.join(HOME, 'CLAUDE.md');
     const has = fs.existsSync(cm) && fs.readFileSync(cm, 'utf8').includes(IMPORT);
@@ -107,7 +112,12 @@ function install() {
   if (PARTS.includes('commands')) for (const n of fs.readdirSync(path.join(ECC, 'commands'))) putItem(path.join(ECC, 'commands', n), path.join(HOME, 'commands', n));
   if (PARTS.includes('mods')) {
     const src = path.join(DIST, 'claude-code', 'mods');
-    for (const f of walk(src)) put(f, path.join(KITDIR, 'mods', path.relative(src, f)));
+    // One mod folder at a time, so --installed can skip whole mods.
+    for (const n of fs.readdirSync(src)) {
+      const s = path.join(src, n), d = path.join(KITDIR, 'mods', n);
+      if (INSTALLED && !fs.existsSync(d)) { absent.push(d); continue; }
+      for (const f of fs.statSync(s).isDirectory() ? walk(s) : [s]) put(f, path.join(d, path.relative(s, f)));
+    }
   }
 
   if (APPLY) {
@@ -115,7 +125,8 @@ function install() {
     fs.mkdirSync(KITDIR, { recursive: true });
     fs.writeFileSync(RECORD, JSON.stringify(rec, null, 2));
   }
-  console.log(`\n${APPLY ? 'Added' : 'Would add'}: ${made.length} files. Skipped: ${skipped.length}.`);
+  console.log(`\n${APPLY ? 'Added' : 'Would add'}: ${made.length} files. Skipped: ${skipped.length}.${INSTALLED ? ` Not installed, left out: ${absent.length}.` : ''}`);
+  if (!BRIEF) for (const p of absent) console.log('  NOT INSTALLED ' + p);
   for (const [why, p] of skipped) if (!(BRIEF && why === 'SAME')) console.log(`  ${why} ${p}${why === 'CLASH' ? '  (you have your own file with this name: kept, kit file not added)' : ''}`);
   if (PARTS.includes('mods') && !BRIEF) {
     const m = path.join(KITDIR, 'mods');

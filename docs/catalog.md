@@ -2,7 +2,7 @@
 
 This page is built by `node scripts/build-docs.js` from `setup/catalog.json` and each SKILL.md. Do not edit it by hand.
 
-Totals: 46 account skills (19 made for this setup, 4 borrowed, 23 adapted from ECC) and 19 other parts.
+Totals: 45 account skills (18 made for this setup, 4 borrowed, 23 adapted from ECC) and 19 other parts.
 
 Account skills work in normal chats, Claude Projects, Cowork and Claude Code (they sync from your Claude account). Claude starts a skill by itself when your request matches its description, so each skill is an automated part.
 
@@ -113,6 +113,5 @@ Account skills work in normal chats, Claude Projects, Cowork and Claude Code (th
 | `kit-export` | skill (made for this setup) | Compares the user's live Claude setup (skills, rules, memory doc tables, tools) with their public setup repository, and brings the repository up to date with personal details removed. | Starts when your request matches |
 | `kit-setup` | skill (made for this setup) | Shows what parts of the supers-claude-setup kit the user has and lacks, then walks them one step at a time to a full setup. | Starts when your request matches |
 | `log-new-part` | skill (made for this setup) | Records a new or changed part of the user's Claude system in the inventory, the home page, the second brain and the tracker (each one only if the user has it). | Starts when your request matches |
-| `sync-check` | skill (made for this setup) | Runs the supers-claude-setup sync and drift checks in one pass and shows one results table: rebuild, install dry run, drift scan and setup status. | Starts when your request matches |
 | `syncing-project-status` | skill (made for this setup) | Updates every place that holds a project's status in one pass after a decision or finished step. | Starts when your request matches |
 
