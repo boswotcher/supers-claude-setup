@@ -54,7 +54,7 @@ What Claude does on the first run is written in [FIRST-RUN.md](FIRST-RUN.md).
 | 6. Skill building | Make, audit and improve skills; find new ones each month; design agent loops |
 | 7. Business and content | Product checks, brand voice, content, marketing, SEO, investor and outreach drafts (drafts only) |
 | 8. Claude Code add-ons | 3 safety and review mods, 26 coding skills, 16 agents, 6 commands |
-| 9. Tracking and sync | System inventory, one-step logging, status sync, setup confidence check, two-way brain sync, drift check |
+| 9. Tracking and sync | A home page that links every part, system inventory, one-step logging, status sync, setup confidence check, two-way brain sync, drift check |
 
 Every part, with what it does and where it works: [docs/catalog.md](docs/catalog.md).
 What each domain deals with, and how they depend on each other: [docs/domains.md](docs/domains.md).
@@ -104,6 +104,7 @@ Rules come first, because every other part follows them. Skill building makes th
 | `skills/` | 45 account skills: `core/` (18 made for this setup), `borrowed/` (4), `ecc/` (23) |
 | `claude-code/` | Mods, coding skills, agents and commands for Claude Code on a computer |
 | `second-brain/` | `brain.js` (ask, save, check, view), the map template, two example notes |
+| `home-page/` | My Claude Home: a page template that links every part and shows each project's progress, plus its number check |
 | `sync/` | The two-way brain sync tool |
 | `scripts/` | setup status and scan (both read only), export diff, personalize, install with undo, privacy scan, build docs, kit check |
 | `docs/` | Domains, places, preferences, sync, export, automations, lifecycle, safety, catalog, diagrams |
@@ -115,7 +116,7 @@ Rules come first, because every other part follows them. Skill building makes th
 3. [docs/places.md](docs/places.md) and [docs/sync.md](docs/sync.md): where each part goes and how to keep places in step.
 4. [docs/catalog.md](docs/catalog.md): every part, when you want detail.
 
-Left out on purpose: the original owner's notes, memory, projects, home page and tracker, and the built-in Anthropic skills (every Claude account has them already).
+Left out on purpose: the original owner's notes, memory, projects and tracker, the filled-in home page (the kit has a blank template), and the built-in Anthropic skills (every Claude account has them already).
 
 ## How this repository is checked
 

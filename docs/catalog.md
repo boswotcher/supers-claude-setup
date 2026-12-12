@@ -2,7 +2,7 @@
 
 This page is built by `node scripts/build-docs.js` from `setup/catalog.json` and each SKILL.md. Do not edit it by hand.
 
-Totals: 45 account skills (18 made for this setup, 4 borrowed, 23 adapted from ECC) and 19 other parts.
+Totals: 45 account skills (18 made for this setup, 4 borrowed, 23 adapted from ECC) and 20 other parts.
 
 Account skills work in normal chats, Claude Projects, Cowork and Claude Code (they sync from your Claude account). Claude starts a skill by itself when your request matches its description, so each skill is an automated part.
 
@@ -102,6 +102,7 @@ Account skills work in normal chats, Claude Projects, Cowork and Claude Code (th
 
 | Part | Kind | What it does | What runs by itself |
 |---|---|---|---|
+| My Claude Home (home page) | page | One page that links every part of your setup and shows each project's step, tasks and next action. Works in: A private artifact page that every place can open. File: `home-page/` | On request only. log-new-part adds each new part; check-home-numbers.js checks the numbers. |
 | Brain sync (sync.js) | tool | Plans a two-way copy between the cloud brain and the copy on your computer; shows clashes side by side. Works in: A Claude Project thread linked to your computer. File: `sync/` | On request only (you say "sync"). Shows a plan and copies nothing without your yes. |
 | Weekly standards check | routine | Checks each inventory row, reads new Claude release notes, proposes fixes. Works in: A Claude Project (scheduled task). File: `setup/routines.md` | Timed (weekly) after you approve it. Reports only. |
 | Kit scripts | tool | Scan your setup, build your personal copy, install with undo, check for personal details, rebuild this page. Works in: Your computer (Node 18+). File: `scripts/` | Run on request: scan (read only), personalize, install (dry run first), undo, privacy scan, kit check. |
