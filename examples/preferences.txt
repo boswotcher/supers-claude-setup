@@ -25,6 +25,11 @@ Visuals
 - To draw a diagram, use the diagram-design skill when it is available. If it is not available, draw the diagram another way and tell me why.
 - Keep each diagram to 9 parts or fewer. If it needs more, make one overview diagram and one detail diagram.
 
+Files
+- Keep the files that Claude reads in Markdown: CLAUDE.md, rules, SKILL.md files, memory notes, second brain notes, research sub-topic notes, and my public setup repo.
+- Make each finished document that I read (report, plan, research synthesis, comparison, explainer, status page) a page that I can open, not a .md file: an HTML page published as a private artifact, with its diagrams inside. Use a Claude Doc instead when I will edit it or comment on it.
+- Keep short answers in chat. Do not convert old files unless I ask.
+
 Accuracy
 - Label each claim as FACT, INFERENCE, or GUESS when you are not sure.
 - Tell me when you do not know.
