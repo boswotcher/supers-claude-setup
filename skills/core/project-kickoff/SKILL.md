@@ -1,6 +1,6 @@
 ---
 name: "project-kickoff"
-description: "Collects current official docs, tools and proven practices to copy, and shows them as a short sourced brief before any plan. Use when the user starts, plans or builds a new project, app, automation, workflow or skill, or says they want to make, build or set up something."
+description: "Collects current official docs, tools and proven practices to copy, and shows them as a short sourced brief before any plan. Use when the user plans or builds a new app, automation, workflow, skill or other tool with a tight goal. For open-ended design work (a game, card set, setting or story), use new-design-workspace instead."
 ---
 
 # Project kickoff

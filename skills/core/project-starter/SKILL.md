@@ -1,6 +1,6 @@
 ---
 name: "project-starter"
-description: "Writes the starter text that puts a new project inside the user's lifecycle framework, for a Claude Project and for Claude Code. Use when the user starts or sets up a new project."
+description: "Writes the starter text that puts a new project inside the user's lifecycle framework, for a Claude Project and for Claude Code. Use when the user starts or sets up a new project, as the last setup step after project-kickoff or new-design-workspace."
 ---
 
 # Project starter
@@ -41,11 +41,13 @@ Lifecycle (Claude Project Lifecycle page: {{LIFECYCLE_URL}})
 - Special rules: <rules>
 - Links: <links>
 - Research: when the project notes cannot answer a question, ask me first: "Research it, or do you know?"
-- Project state: keep one short state note (goal, step, decisions, what is done, next) in <project memory | the file STATE.md in the project files>. Update it at the end of each chat.
+- Project state: keep one short state note (goal, step, what is done, next; link to decisions, do not copy them) in <project memory | the file STATE.md in the project files>. Update it at the end of each chat.
 - End of each long chat: run the thread-review skill: list patterns, ask if I want a new skill or a skill change, and remind me to sync to Claude Code.
 ```
 
 For Claude Code, give the same text as a CLAUDE.md file for the project folder, with one change: replace the "Project state" line with "Project state: keep it in STATE.md in this folder. Update it at the end of each session." Give both texts when the answer to question 3 is "both".
+
+If the folder already has a CLAUDE.md (for example from new-design-workspace, which adds an `@design/CLAUDE.md` line), do not write a second one. Give the text as a block to add to the end of that file. In a design workspace, the state line points to `decisions/` for the reasons behind each call.
 
 **Step 3. Give the paste steps and a test**, as a numbered list:
 1. Claude Project: open the project, open its project instructions, paste the text at the end, keep what is there.

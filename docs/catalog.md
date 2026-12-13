@@ -2,7 +2,7 @@
 
 This page is built by `node scripts/build-docs.js` from `setup/catalog.json` and each SKILL.md. Do not edit it by hand.
 
-Totals: 46 account skills (19 made for this setup, 4 borrowed, 23 adapted from ECC) and 19 other parts.
+Totals: 46 account skills (19 made for this setup, 4 borrowed, 23 adapted from ECC) and 20 other parts.
 
 Account skills work in normal chats, Claude Projects, Cowork and Claude Code (they sync from your Claude account). Claude starts a skill by itself when your request matches its description, so each skill is an automated part.
 
