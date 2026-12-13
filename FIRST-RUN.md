@@ -50,6 +50,7 @@ Show one table with a row per part group and your proposal for each: Add, Skip (
 | ECC skills (23) | 4 to 7 | All | … | … |
 | Coding skills, agents, commands | 8 | Claude Code on computer | … | … |
 | Mods | 8 | Claude Code on computer | … | … |
+| Home page | 9 | Every place (one private page) | … | … |
 | Routines | 6, 9 | Project | … | … |
 
 Rules for the plan:
@@ -68,7 +69,8 @@ The link and folder values stay empty for now. Each one is optional, and a skill
 |---|---|---|
 | `MEMORY_DOC_URL` | Link to their Global Memory doc | Step 5, after the doc is made |
 | `LIFECYCLE_URL` | A page that explains the 8 steps; the link to `docs/lifecycle.md` in their copy of this repo is enough | Step 5 |
-| `HOME_PAGE_URL`, `TRACKER_URL` | A home page that links every part, and a project tracker, if the user wants to make them later | Later, on request |
+| `HOME_PAGE_URL` | Link to their home page, made from `home-page/` (see `home-page/README.md`) | Step 5, only if they chose the home page |
+| `TRACKER_URL` | A project tracker, if the user wants to make one later | Later, on request |
 | `BRAIN_PROJECT`, `BRAIN_FOLDER`, `BRAIN_MAP_URL`, `PC_BRAIN_FOLDER`, `SYNC_FOLDER` | Where the second brain lives (see `docs/places.md`, "Second brain") | Step 5, only if they chose the second brain |
 | `EXPORT_LIST`, `EXPORT_REPO` | Only for someone who keeps a public copy of their own setup: the private export list and the repository (see `docs/export.md`) | Later, on request |
 
@@ -82,6 +84,7 @@ Follow `docs/places.md` for each place in the plan. For each change: show it, ge
 - Mods: show the `claude plugin` commands the installer prints, and run them only after a yes.
 - Global Memory doc: make it from `dist/memory-doc-template.md`, then put its link in `kit.config.json` and run `personalize.js` again.
 - Second brain: follow `docs/places.md`, "Second brain". Fill its values in `kit.config.json` and run `personalize.js` again.
+- Home page: follow `home-page/README.md`. Publish the page only after a yes, put its link in `HOME_PAGE_URL`, and run `personalize.js` again.
 - Routines: ask about each routine on its own (scheduled tasks are ask-first).
 
 ### Step 6. Check and report

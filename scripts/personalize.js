@@ -41,6 +41,7 @@ for (const f of ['memory-doc-template.md', 'routines.md']) {
 copyFilled(path.join(KIT, 'second-brain'), path.join(DIST, 'second-brain'));
 require('child_process').execFileSync(process.execPath, [path.join(DIST, 'second-brain', 'brain.js'), 'reindex'], { stdio: 'ignore' });
 copyFilled(path.join(KIT, 'sync'), path.join(DIST, 'sync'));
+copyFilled(path.join(KIT, 'home-page'), path.join(DIST, 'home-page'));
 copyFilled(path.join(KIT, 'claude-code/mods'), path.join(DIST, 'claude-code/mods'));
 copyFilled(path.join(KIT, 'claude-code/ecc'), path.join(DIST, 'claude-code/ecc'));
 

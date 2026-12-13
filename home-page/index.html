@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Claude Home</title>
+<!--
+  My Claude Home: a template from supers-claude-setup. See home-page/README.md.
+  personalize.js fills the {{...}} links. A card whose link is not set is hidden by the script at the end.
+  Keep it current: the log-new-part skill adds cards, list lines and "What to say" rows.
+  After an edit, run: node home-page/check-home-numbers.js <this file>
+-->
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --panel: #ffffff; --soft: #f6f8fa; --fg: #1a2233; --muted: #5d6878; --faint: #8a94a3; --line: #e3e7ed;
+  --accent: #4f46e5; --accent-hover: #3a32c4; --accent-soft: #eef0ff; --icon-bg: #eef0ff; --chip: #eef1f5;
+  --shadow: rgba(26, 34, 51, 0.10);
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f141b; --panel: #151b24; --soft: #131922; --fg: #e8ecf2; --muted: #a0aab8; --faint: #7a8494; --line: #273040;
+  --accent: #9a94ff; --accent-hover: #b6b1ff; --accent-soft: #1f2140; --icon-bg: #22244a; --chip: #212a36;
+  --shadow: rgba(0, 0, 0, 0.45); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f141b; --panel: #151b24; --soft: #131922; --fg: #e8ecf2; --muted: #a0aab8; --faint: #7a8494; --line: #273040;
+  --accent: #9a94ff; --accent-hover: #b6b1ff; --accent-soft: #1f2140; --icon-bg: #22244a; --chip: #212a36;
+  --shadow: rgba(0, 0, 0, 0.45); color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 40px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 44px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(28px, 5vw, 38px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+p { margin: 0; }
+.sub { color: var(--muted); font-size: 17px; margin-top: 8px; }
+.label { font-size: 12px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--faint); }
+
+/* Application cards */
+.apps { display: flex; flex-direction: column; gap: 12px; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.card { display: flex; flex-direction: column; gap: 14px; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; color: var(--fg); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.card:hover { border-color: var(--accent); box-shadow: 0 8px 24px -12px var(--shadow); }
+.card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.icon { width: 40px; height: 40px; border-radius: 10px; background: var(--icon-bg); color: var(--accent); display: grid; place-items: center; }
+.icon svg { width: 22px; height: 22px; }
+.card .task { font-size: 18px; font-weight: 600; color: var(--accent); letter-spacing: -0.01em; line-height: 1.25; }
+.card:hover .task { color: var(--accent-hover); }
+.nw { white-space: nowrap; }
+.card .task span[aria-hidden] { display: inline-block; transition: transform .15s; }
+.card:hover .task span[aria-hidden] { transform: translateX(3px); }
+.card .what { color: var(--muted); font-size: 14px; margin-top: -8px; }
+.card .page { color: var(--faint); font-size: 13px; margin-top: auto; padding-top: 4px; border-top: 1px solid var(--line); padding-top: 12px; }
+
+/* Reference (information, not links) */
+.ref { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 18px; }
+.ref-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.ref-head p { color: var(--muted); font-size: 13.5px; }
+.cols { display: grid; grid-template-columns: 1.1fr 1.1fr 0.9fr; gap: 24px; }
+.col { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.col ul { list-style: none; margin: 0; padding: 0; }
+.col li { padding: 8px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 1px; }
+.col li:first-child { border-top: 0; padding-top: 2px; }
+.col .n { font-weight: 500; font-size: 14.5px; overflow-wrap: anywhere; }
+.col .d { color: var(--muted); font-size: 13.5px; }
+.col .t { font-variant-numeric: tabular-nums; }
+.code { font-family: var(--mono); font-size: 13px; font-weight: 500; background: var(--chip); border-radius: 5px; padding: 1px 6px; }
+
+/* Table */
+.say-sec { display: flex; flex-direction: column; gap: 12px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; min-width: 480px; }
+th, td { text-align: left; padding: 11px 18px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+th { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); font-weight: 600; background: var(--soft); }
+tr:last-child td { border-bottom: 0; }
+td.say { font-weight: 500; white-space: nowrap; }
+td:last-child { color: var(--muted); }
+.foot { color: var(--faint); font-size: 13px; }
+
+
+/* Projects at a glance + confidence */
+.glance { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.panel h2 { margin-bottom: 4px; }
+.panel .hint { color: var(--muted); font-size: 13.5px; margin-bottom: 12px; }
+.plist { list-style: none; margin: 0; padding: 0; }
+.plist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+.plist li:first-child { border-top: 0; }
+.pname { font-weight: 600; font-size: 15px; }
+.step { justify-self: end; align-self: start; font: 500 12px var(--mono); color: var(--accent); background: var(--accent-soft); border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
+.next { grid-column: 1 / -1; color: var(--muted); font-size: 13.5px; }
+.bar { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 3.2em; gap: 8px; align-items: center; margin-top: 4px; }
+.track { height: 6px; background: var(--chip); border-radius: 3px; overflow: hidden; }
+.fill { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.pct { font-size: 12.5px; color: var(--faint); font-variant-numeric: tabular-nums; text-align: right; }
+.conf-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 6px 0 4px; }
+.level { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.conf-nums { color: var(--muted); font-size: 13.5px; }
+.pts { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; }
+.pts li { display: grid; grid-template-columns: 8.4em minmax(0, 1fr) 2.6em; gap: 8px; align-items: center; font-size: 13px; }
+.pts .lbl { color: var(--fg); }
+.dual { position: relative; height: 10px; background: var(--chip); border-radius: 3px; }
+.dual .you { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 3px; }
+.dual .best { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fg); }
+.pts .sc { font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; }
+.pts li.weak .lbl, .pts li.weak .sc { color: #c2410c; font-weight: 600; }
+.key { display: flex; gap: 14px; margin-top: 10px; color: var(--faint); font-size: 12.5px; flex-wrap: wrap; }
+.key i { display: inline-block; width: 12px; height: 8px; border-radius: 2px; background: var(--accent); margin-right: 5px; vertical-align: middle; }
+.key i.b { width: 2px; height: 12px; background: var(--fg); }
+@media (max-width: 800px) { .glance { grid-template-columns: 1fr; } }
+
+@media (max-width: 800px) {
+  .cards { grid-template-columns: 1fr; gap: 10px; }
+  .card { flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; }
+  .card .task { font-size: 16px; }
+  .card .what { font-size: 13px; }
+  .cards { gap: 8px; }
+  .card .body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .card .what { margin-top: 0; }
+  .card .page { display: none; }
+  .cols { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (min-width: 801px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .card { flex-direction: row; align-items: center; gap: 12px; padding: 14px 16px; }
+  .card .body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .card .task { font-size: 16px; }
+  .card .what { margin-top: 0; font-size: 13px; }
+  .card .page { display: none; }
+}
+.icon { flex: 0 0 40px; }
+@media (prefers-reduced-motion: reduce) { .card, .card .task span { transition: none; } .card:hover .task span { transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>My Claude Home</h1>
+    <p class="sub">Where do you want to go, and where does each project stand?</p>
+  </header>
+
+  <section class="apps" aria-labelledby="apps-label">
+    <div class="label" id="apps-label">Applications</div>
+    <nav class="cards" aria-label="Applications">
+      <a class="card" href="{{TRACKER_URL}}" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M7.5 12.5l2.5 2.5 6-6"/></svg></span>
+        <span class="body">
+          <span class="task">Check my <span class="nw">projects&nbsp;<span aria-hidden="true">→</span></span></span>
+          <span class="what">Status, progress and open tasks</span>
+        </span>
+        <span class="page">Projects Tracker</span>
+      </a>
+      <a class="card" href="{{MEMORY_DOC_URL}}" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7.5h4"/><path d="M9 12h6.5M9 15.5h6.5"/></svg></span>
+        <span class="body">
+          <span class="task">See what Claude <span class="nw">remembers&nbsp;<span aria-hidden="true">→</span></span></span>
+          <span class="what">My facts, goals and decisions</span>
+        </span>
+        <span class="page">Global Memory doc</span>
+      </a>
+      <a class="card" href="{{BRAIN_MAP_URL}}" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="17.5" r="2.5"/><path d="M8.3 7.9l7.4-1.3M7.4 9.1l3.4 6.3M16.9 8.3l-3.6 7"/></svg></span>
+        <span class="body">
+          <span class="task">See my second <span class="nw">brain&nbsp;<span aria-hidden="true">→</span></span></span>
+          <span class="what">What each project is built on, what is used most, what is risky</span>
+        </span>
+        <span class="page">Second Brain Map</span>
+      </a>
+      <a class="card" href="{{LIFECYCLE_URL}}" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v2M20 12h-2M12 20v-2M4 12h2"/></svg></span>
+        <span class="body">
+          <span class="task">Start or run a <span class="nw">project&nbsp;<span aria-hidden="true">→</span></span></span>
+          <span class="what">The 8 lifecycle steps: which skill, in which place</span>
+        </span>
+        <span class="page">Project Lifecycle</span>
+      </a>
+    </nav>
+  </section>
+
+  <section class="glance" aria-label="Projects and confidence">
+    <div class="panel" id="projects-glance">
+      <h2>Projects at a glance</h2>
+      <p class="hint">Lifecycle step, tasks done, and the next action. The two rows below are samples: replace them with your projects.</p>
+      <ul class="plist">
+          <li><span class="pname">Example project</span><span class="step">03 Research</span><span class="bar"><span class="track"><span class="fill" style="width:40%"></span></span><span class="pct" title="2 of 5 tasks">40%</span></span><span class="next">Next: Replace this row with one of your projects</span></li>
+          <li><span class="pname">Second example</span><span class="step">06 Build</span><span class="bar"><span class="track"><span class="fill" style="width:75%"></span></span><span class="pct" title="6 of 8 tasks">75%</span></span><span class="next">Next: Say "Log this" or ask Claude to update this page when a step ends</span></li>
+      </ul>
+    </div>
+    <div class="panel" id="confidence">
+      <h2>Confidence check</h2>
+      <p class="hint">My setup against public Claude setups.</p>
+      <div class="conf-top"><span class="level">Not run yet</span><span class="conf-nums">Say "Run a confidence check" to fill this panel</span></div>
+      <ul class="pts">
+          <li><span class="lbl">Memory</span><span class="dual"><span class="you" style="width:0%"></span></span><span class="sc">– / 5</span></li>
+          <li><span class="lbl">Skills</span><span class="dual"><span class="you" style="width:0%"></span></span><span class="sc">– / 5</span></li>
+          <li><span class="lbl">Research first</span><span class="dual"><span class="you" style="width:0%"></span></span><span class="sc">– / 5</span></li>
+          <li><span class="lbl">Design</span><span class="dual"><span class="you" style="width:0%"></span></span><span class="sc">– / 5</span></li>
+          <li><span class="lbl">Quality checks</span><span class="dual"><span class="you" style="width:0%"></span></span><span class="sc">– / 5</span></li>
+          <li><span class="lbl">Safety</span><span class="dual"><span class="you" style="width:0%"></span></span><span class="sc">– / 5</span></li>
+          <li><span class="lbl">Routines</span><span class="dual"><span class="you" style="width:0%"></span></span><span class="sc">– / 5</span></li>
+          <li><span class="lbl">Every place</span><span class="dual"><span class="you" style="width:0%"></span></span><span class="sc">– / 5</span></li>
+      </ul>
+      <div class="key"><span><i></i>My score</span><span><i class="b"></i>Best public score</span></div>
+    </div>
+  </section>
+
+  <section class="ref" aria-labelledby="ref-title">
+    <div class="ref-head">
+      <h2 id="ref-title">Running in the background</h2>
+      <p>For reference. Nothing here to open.</p>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <div class="label">Routines</div>
+        <ul>
+          <li><span class="n">Weekly standards check</span><span class="d t">Once a week, after your yes (setup/routines.md)</span></li>
+          <li><span class="n">Monthly skill scout</span><span class="d t">Once a month, after your yes</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <div class="label">Skills</div>
+        <ul>
+          <li><span class="n"><span class="code">interview-me</span></span><span class="d">Questions me about a plan</span></li>
+          <li><span class="n"><span class="code">project-kickoff</span></span><span class="d">Best practice before planning</span></li>
+          <li><span class="n"><span class="code">researching-new-fields</span></span><span class="d">Learn a new subject</span></li>
+          <li><span class="n"><span class="code">skill-creator-plus</span></span><span class="d">Make and improve skills</span></li>
+          <li><span class="n"><span class="code">gauntlet-loop</span></span><span class="d">Improve a page against a benchmark</span></li>
+          <li><span class="n"><span class="code">no-ai-slop</span></span><span class="d">Removes AI writing patterns from a draft</span></li>
+          <li><span class="n"><span class="code">project-starter</span> <span class="code">thread-review</span> <span class="code">confidence-check</span></span><span class="d">Start a project, review a chat, compare my setup</span></li>
+          <li><span class="n"><span class="code">log-new-part</span></span><span class="d">Record a new part in every place at once</span></li>
+          <li><span class="n"><span class="code">evaluating-skill-repos</span></span><span class="d">Judge an outside skills repo for my setup</span></li>
+          <li><span class="n"><span class="code">brain-publish</span></span><span class="d">Check the brain, update the map, sync to my computer</span></li>
+          <li><span class="n"><span class="code">kit-setup</span> <span class="code">kit-export</span></span><span class="d">See what is missing in my setup; keep a public copy current</span></li>
+          <li><span class="n"><span class="code">designing-systems</span> <span class="code">diagram-design</span> <span class="code">project-design-system</span></span><span class="d">Design a system; draw real diagrams; one design system per project</span></li>
+          <li><span class="n">Project reviews</span><span class="d"><span class="code">researching-learning-areas</span> <span class="code">syncing-project-status</span> <span class="code">changing-project-briefs</span> <span class="code">re-evaluating-projects</span> <span class="code">fact-checking-deliverables</span></span></li>
+          <li><span class="n">Business set</span><span class="d"><span class="code">market-research</span> <span class="code">lead-intelligence</span> <span class="code">content-engine</span> <span class="code">brand-voice</span> <span class="code">council</span> <span class="code">santa-method</span> and 17 more</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <div class="label">Memory</div>
+        <ul>
+          <li><span class="n">Personal preferences</span><span class="d">Claude Settings, General</span></li>
+          <li><span class="n">Global Memory doc</span><span class="d">Facts, decisions, System inventory</span></li>
+          <li><span class="n">Second brain</span><span class="d">Small notes plus brain.js</span></li>
+        </ul>
+        <div class="label" style="margin-top:10px">Mods · Claude Code</div>
+        <ul>
+          <li><span class="n">Trust Guard</span><span class="d">Asks before send, post, pay, delete</span></li>
+          <li><span class="n">Blast Radius</span><span class="d">Shows what a command can touch</span></li>
+          <li><span class="n">Replay Theater</span><span class="d">Type /replay to step through the last edits</span></li>
+          <li><span class="n">ECC coding parts</span><span class="d">26 skills, 16 agents, 6 commands such as /plan-feature</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="say-sec" aria-labelledby="say-title">
+    <h2 id="say-title">What to say to Claude</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Say this</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td class="say">"Interview me about …"</td><td>One question at a time, then the three biggest open points.</td></tr>
+          <tr><td class="say">"I want to build …"</td><td>A short brief of current best practice before any plan.</td></tr>
+          <tr><td class="say">"Research … so I can learn it"</td><td>A checked learning brief with a learning path.</td></tr>
+          <tr><td class="say">"Make a skill that …"</td><td>Builds the skill, checks it and writes test prompts.</td></tr>
+          <tr><td class="say">"/gauntlet-loop …"</td><td>Offers benchmark pages and a round limit, then runs the loop.</td></tr>
+          <tr><td class="say">"Remove the AI slop from …"</td><td>A cleaner draft in your voice, plus what changed. "Is this AI slop?" only lists the patterns.</td></tr>
+          <tr><td class="say">"Research the market for …"</td><td>Sourced findings, risks and a recommendation, each claim labeled.</td></tr>
+          <tr><td class="say">"Find leads for …"</td><td>Ranked prospects and outreach drafts. It never sends.</td></tr>
+          <tr><td class="say">"Council: should I …"</td><td>Four voices argue, then one verdict.</td></tr>
+          <tr><td class="say">"Write posts from …"</td><td>Drafts for each platform in your voice, fact-checked before you post.</td></tr>
+          <tr><td class="say">"Design this system"</td><td>A full, checked design with diagrams and a blind critic.</td></tr>
+          <tr><td class="say">"Start a project for …"</td><td>Five questions, then the starter text to paste.</td></tr>
+          <tr><td class="say">"Review this thread"</td><td>Patterns, skill ideas and habits. Nothing changes until you pick.</td></tr>
+          <tr><td class="say">"Publish the brain"</td><td>Checks the notes, updates the map page and syncs to your computer.</td></tr>
+          <tr><td class="say">"Evaluate this GitHub repo …"</td><td>Safety scan, a part-by-part comparison with your skills and a decision card. An install only on your yes.</td></tr>
+          <tr><td class="say">"Log this"</td><td>Adds a new skill, rule or tool to the inventory, this page, the brain and the tracker.</td></tr>
+          <tr><td class="say">"Run a confidence check"</td><td>Your setup scored against public Claude setups, with gaps.</td></tr>
+          <tr><td class="say">"Run the project standard check"</td><td>A pass or fail table for this project.</td></tr>
+          <tr><td class="say">"What do I still need to set up?"</td><td>The kit's setup status: what you have, what is missing, one step at a time.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="foot">Lost? Start here. Ask Claude to add a card when a new page exists. Updated {{TODAY}}: 2 projects and 45 account skills.</p>
+</div>
+<script>
+  // Hide a card whose link is not set yet (personalize.js writes a note, not a link, for an empty value).
+  document.querySelectorAll('a.card').forEach(a => { if (!/^https?:\/\//.test(a.getAttribute('href') || '')) a.remove(); });
+</script>
+</body>
+</html>

@@ -96,6 +96,15 @@
    "what": "A folder of small notes plus a plain script that finds the one note that answers a question, checks links and draws a map."
   },
   {
+   "name": "My Claude Home (home page)",
+   "kind": "page",
+   "domain": "tracking",
+   "file": "home-page/",
+   "places": "A private artifact page that every place can open",
+   "auto": "On request only. log-new-part adds each new part; check-home-numbers.js checks the numbers.",
+   "what": "One page that links every part of your setup and shows each project's step, tasks and next action."
+  },
+  {
    "name": "Brain sync (sync.js)",
    "kind": "tool",
    "domain": "tracking",

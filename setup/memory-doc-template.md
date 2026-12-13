@@ -66,3 +66,4 @@ The best practices every project must use. Each chat checks its project against 
 | 13 | Build each deliverable from saved data files with one script | No number in the deliverable is typed by hand |
 | 14 | Design each system, pipeline, service or tool with the designing-systems skill | Each system design shows the data check, decision records and the critic's grades |
 | 15 | Before you install anything from an outside repo, run the evaluating-skill-repos skill | Each outside part has a report with a pinned commit, a full read of every file it installs, and a yes before the install |
+| 16 | Deliver each finished document you read as a page you can open (an HTML artifact with its diagrams inside, or an editable doc), and keep every file Claude reads in Markdown | The latest report or synthesis is a page or doc, not only a .md file; skills, CLAUDE.md and notes are still .md |
