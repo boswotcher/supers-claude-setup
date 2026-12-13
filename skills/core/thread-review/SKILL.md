@@ -39,4 +39,4 @@ Done when each kind has its proposals or "none found". If a proposal has no evid
 
 Then ask: "Which numbers do you want? I change nothing until you pick."
 
-**Step 4. Close the chat.** Update the project's state note (goal, current lifecycle step, decisions, what is done, next) where the project keeps it: project memory, or STATE.md in Claude Code. If the project also has a Claude Code folder, end with: "Remember to sync this to Claude Code."
+**Step 4. Close the chat.** Update the project's state note (in this order: goal, current lifecycle step, next, decisions, what is done; with a `decisions/` folder, link it and list only project-wide decisions) where the project keeps it: project memory, or STATE.md in Claude Code. If the project also has a Claude Code folder, end with: "Remember to sync this to Claude Code."

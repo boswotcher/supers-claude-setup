@@ -41,7 +41,7 @@ Lifecycle (Claude Project Lifecycle page: {{LIFECYCLE_URL}})
 - Special rules: <rules>
 - Links: <links>
 - Research: when the project notes cannot answer a question, ask me first: "Research it, or do you know?"
-- Project state: keep one short state note (goal, step, what is done, next; link to decisions, do not copy them) in <project memory | the file STATE.md in the project files>. Update it at the end of each chat.
+- Project state: keep one short state note (in this order: goal, step, next, decisions, what is done; link to decision records, do not copy them) in <project memory | the file STATE.md in the project files>. Update it at the end of each chat.
 - End of each long chat: run the thread-review skill: list patterns, ask if I want a new skill or a skill change, and remind me to sync to Claude Code.
 ```
 

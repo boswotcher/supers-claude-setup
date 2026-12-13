@@ -27,7 +27,7 @@ Status sync:
 | Place | What to write |
 |---|---|
 | Brief or design file | The decision in its section; "Not decided" list updated |
-| State note (STATE.md or project memory) | Goal, lifecycle step, decisions, done, next |
+| State note (STATE.md or project memory) | Goal, lifecycle step, next, decisions, done, in that order; with a `decisions/` folder, link it and list only project-wide decisions |
 | Overview doc | Status table, next step, any graphic the fact changes |
 | Projects Tracker | Tasks added or marked done, with a dated note |
 | Memory doc section 3 (projects) | One-line status, if it changed |
