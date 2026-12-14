@@ -37,10 +37,6 @@ Mods run only in Claude Code. To have the same rule in normal chats, Claude Proj
 2. Add a row to section 6 of your Global Memory doc that names the mod and the pasted line.
 3. In a drift check, the pasted line is the only allowed difference between your claude.ai preferences and `dist/preferences.txt`. Any other difference is drift.
 
-## Check everything at once
-
-Type `/sync-check` in Claude Code in this folder, or ask "is everything in sync?". The `sync-check` skill runs the rebuild, the install dry run, the drift scan and the setup status, and shows one table. It changes nothing without your yes.
-
 ## Sync steps after you change a skill
 
 1. Change the skill with the `skill-creator-plus` skill.
